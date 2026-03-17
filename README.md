@@ -7,6 +7,14 @@ Reactor (MSR) technology with a focus on thorium energy utilization.
 Modeled after the [gstack](https://github.com/garrytan/gstack) multi-agent framework, each
 skill gives the AI a specific expert identity and structured workflow.
 
+> **Ready for Claude Code, OpenClaw, OpenAI Codex, and Cursor.**
+> Clone and use immediately — no build step, no dependencies.
+
+```bash
+git clone https://github.com/pranavkantgaur/msr-gstack
+cp -Rf msr-gstack/. .claude/skills/msr-gstack
+```
+
 ---
 
 ## The MSR Organization
@@ -133,3 +141,25 @@ Roles extracted from the SINAP TMSR Pioneer Program (MSR Workshop 2016, Oak Ridg
 Laboratory) — the Chinese Academy of Sciences program to develop the TMSR-LF1 (2 MW liquid-fuel)
 and TMSR-SF1 (10 MW solid-fuel) test reactors, covering materials, fuel cycle, reactor
 engineering, and supporting technologies.
+
+> **Reference**: Yu, X. and Xu, H. (2016). "Update on SINAP TMSR Research." Presented at
+> MSR Workshop 2016, Oak Ridge National Laboratory, October 4–5, 2016.
+
+---
+
+## Agent Readiness
+
+This repository is designed for direct use by AI coding agents.
+
+| Property | Status |
+|----------|--------|
+| `llms.txt` present | ✅ |
+| `.ai/requirements.md` | ✅ |
+| `.ai/architecture.md` | ✅ |
+| `mcp.json` configured | ✅ |
+| `CLAUDE.md` with agent rules | ✅ |
+| Zero-dependency install | ✅ (Markdown only) |
+| One-liner clone + use | ✅ `cp -Rf . .claude/skills/msr-gstack` |
+
+**Topics**: `molten-salt-reactor` · `msr` · `nuclear-engineering` · `ai-agents`
+· `multi-agent-system` · `claude-code` · `gstack` · `thorium` · `tmsr`

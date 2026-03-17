@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "msr-data-layer": {
+      "description": "MSR plant data layer — exposes live sensor readings, active alarms, and a RAG knowledge base over ORNL MSR historical documents. Connect to enable evidence-grounded skill reviews.",
+      "command": "python",
+      "args": ["msr_mcp_server_main.py"],
+      "cwd": "${workspaceFolder}/../msr_data_layer",
+      "env": {
+        "MSR_PLANT_DATA_URL": ""
+      },
+      "tools": [
+        "get_reactor_status",
+        "get_sensor_reading",
+        "get_all_sensor_readings",
+        "get_sensor_history",
+        "get_active_alarms",
+        "get_data_source_info",
+        "ingest_plant_data"
+      ]
+    }
+  },
+  "notes": [
+    "Clone https://github.com/pranavkantgaur/msr_data_layer alongside this repo.",
+    "Run: cd ../msr_data_layer && pip install -r requirements_mcp.txt",
+    "Set MSR_PLANT_DATA_URL to connect to a live SCADA/historian endpoint.",
+    "When MSR_PLANT_DATA_URL is unset, a representative FLiBe-MSR development stub is used.",
+    "msr_mcp_server_main.py communicates over stdio (JSON-RPC 2.0)."
+  ]
+}

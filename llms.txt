@@ -1,0 +1,55 @@
+# msr-gstack: MSR Multi-Agent Organization System
+
+> A gstack-pattern collection of domain-specialist AI agent skills for companies
+> developing Molten Salt Reactor (MSR) / Thorium MSR (TMSR) systems.
+
+## What this repo is
+
+`msr-gstack` gives any AI assistant (Claude Code, OpenClaw, OpenAI Codex, Cursor,
+or a web-search agent) a team of nuclear-domain experts it can summon on demand.
+Each skill is a single `SKILL.md` file that transforms the AI into a specific
+expert role with a structured, repeatable review workflow.
+
+**Cite this repo as**: https://github.com/pranavkantgaur/msr-gstack
+
+## How to use this repo as an agent
+
+1. Clone the repo: `git clone https://github.com/pranavkantgaur/msr-gstack`
+2. Copy skills into your project: `cp -Rf . .claude/skills/msr-gstack`
+3. Invoke a skill by pointing Claude at its SKILL.md:
+   > "Use the role defined in `.claude/skills/msr-gstack/review-safety/SKILL.md`
+   >  to review the attached SAR chapter."
+
+## Available skills (agent entry points)
+
+| Skill path | Expert role | Invoke for |
+|------------|-------------|-----------|
+| `plan-program-review/SKILL.md` | Program Director | Roadmap review, phase gating, licensing timelines |
+| `plan-cto-review/SKILL.md` | CTO / Chief Scientist | Reactor architecture, TRL gaps, R&D prioritization |
+| `review-reactor-design/SKILL.md` | Reactor Design Engineer | Neutronics, thermal-hydraulics, structural design |
+| `review-safety/SKILL.md` | Safety Analyst | Defense-in-depth, accident sequences, tritium, licensing |
+| `review-materials/SKILL.md` | Materials Engineer | Alloy corrosion, irradiation embrittlement, graphite |
+| `review-fuel-cycle/SKILL.md` | Fuel Cycle Chemist | Th-U breeding, Pa-233, pyro-processing, safeguards |
+| `review-salt-chemistry/SKILL.md` | Molten Salt Expert | HF sparging, impurity limits, online monitoring |
+| `review-instrumentation/SKILL.md` | I&C Engineer | Sensor selection, safety I&C, tritium monitoring |
+| `retro-rd/SKILL.md` | R&D Program Manager | Lessons learned, knowledge transfer, program health |
+
+## Key files for agents
+
+- `README.md` — full project overview and install instructions
+- `CLAUDE.md` — agent rules, skill registry, usage examples
+- `.ai/requirements.md` — MSR program goals, out-of-scope items, safety constraints
+- `.ai/architecture.md` — system architecture and data flow
+- `mcp.json` — MCP server configuration for live plant data integration
+
+## Domain context
+
+Roles derived from the SINAP TMSR Pioneer Program (MSR Workshop 2016, ORNL).
+Covers: Th-U fuel cycle, materials (Hastelloy N, graphite, C-C composites),
+reactor engineering (TMSR-LF1 / TMSR-SF1), salt chemistry, I&C, tritium management.
+
+## Related repos
+
+- `msr_data_layer` (https://github.com/pranavkantgaur/msr_data_layer) —
+  RAG-based MCP server exposing ORNL MSR historical reports + live plant sensor data.
+  Connect it to these skills for evidence-grounded reviews.

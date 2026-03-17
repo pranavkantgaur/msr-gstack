@@ -1,11 +1,74 @@
 # msr-gstack: MSR Multi-Agent Organization System
 
+> **Agent quick-start**: Clone this repo, copy skills into your project with
+> `cp -Rf . .claude/skills/msr-gstack`, then invoke any skill by pointing Claude at
+> the relevant `SKILL.md`. No build step, no dependencies.
+
 This repository contains a set of domain-specific AI agent skills for companies developing
 **Molten Salt Reactor (MSR)** systems with a focus on thorium energy utilization.
 
 The skills are modeled after the [gstack](https://github.com/garrytan/gstack) multi-agent
 framework pattern: each skill gives an AI assistant a specific expert identity and structured
 workflow for reviewing, planning, or retrospecting on MSR R&D work.
+
+## Agent Usage Instructions
+
+### Invoke a skill (Claude Code)
+Point Claude at the SKILL.md for the expert role you need:
+```
+Read the attached document using the role defined in
+.claude/skills/msr-gstack/review-safety/SKILL.md
+```
+
+### Install all skills into a project
+```bash
+# Run from within the cloned msr-gstack directory
+cp -Rf . .claude/skills/msr-gstack
+```
+
+Then add to your project's `CLAUDE.md`:
+```markdown
+## msr-gstack skills
+- /plan-program-review: .claude/skills/msr-gstack/plan-program-review/SKILL.md
+- /plan-cto-review: .claude/skills/msr-gstack/plan-cto-review/SKILL.md
+- /review-reactor-design: .claude/skills/msr-gstack/review-reactor-design/SKILL.md
+- /review-safety: .claude/skills/msr-gstack/review-safety/SKILL.md
+- /review-materials: .claude/skills/msr-gstack/review-materials/SKILL.md
+- /review-fuel-cycle: .claude/skills/msr-gstack/review-fuel-cycle/SKILL.md
+- /review-salt-chemistry: .claude/skills/msr-gstack/review-salt-chemistry/SKILL.md
+- /review-instrumentation: .claude/skills/msr-gstack/review-instrumentation/SKILL.md
+- /retro-rd: .claude/skills/msr-gstack/retro-rd/SKILL.md
+```
+
+### Enable MCP data layer (optional — enriches reviews with ORNL reference data)
+```bash
+git clone https://github.com/pranavkantgaur/msr_data_layer ../msr_data_layer
+cd ../msr_data_layer && pip install -r requirements_mcp.txt
+# mcp.json in this repo is already configured; return and start working
+```
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|-----------|
+| Skills | Markdown with YAML frontmatter (gstack pattern) |
+| MCP integration | `msr_data_layer` Python server (stdio JSON-RPC 2.0) |
+| CI | GitHub Actions |
+| Dependencies | None — this repo is Markdown-only |
+
+## Grounding Documents (read before modifying this repo)
+
+- `.ai/requirements.md` — goals, out-of-scope items, safety constraints
+- `.ai/architecture.md` — system overview, data flow, skill format spec
+
+## Style Rules for Agents
+
+1. **Do not add non-MSR skills.** Scoped to TMSR/MSR domain only.
+2. **Do not add code.** Skills are Markdown prompts, not programs.
+3. **Match the SKILL.md format exactly** — see `.ai/requirements.md`.
+4. **One `AskUserQuestion` per critical finding.** Never batch safety-critical items.
+5. **Severity classification is mandatory.** CRITICAL / SIGNIFICANT / MINOR.
+6. **No classified or export-controlled information.** See `.ai/requirements.md`.
 
 ## Available Skills
 
