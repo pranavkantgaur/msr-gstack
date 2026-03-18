@@ -17,48 +17,115 @@ cp -Rf msr-gstack/. .claude/skills/msr-gstack
 
 ---
 
-## The MSR Organization
+## The TMSR Organization
 
-Nine domain-specific agent skills, each representing a key role in an MSR development company:
+`msr-gstack` models a complete **Thorium Molten Salt Reactor (TMSR) development company**
+with three layers — Boss, Decision-Making, and Execution — plus Infrastructure support:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        MAIN BOSS                                │
+│              /boss  ·  /plan-program-review  ·  /plan-cto-review│
+│        Oversees decision-making, execution, and funding         │
+└──────────────────────┬──────────────────────────────────────────┘
+                       │
+          ┌────────────┴───────────┐
+          │                        │
+          ▼                        ▼
+┌─────────────────────┐  ┌─────────────────────────────────────┐
+│  DECISION MAKING    │  │           EXECUTION                 │
+│  (Expert layer)     │  │        /execute-robot-fleet         │
+│                     │  │                                     │
+│  /decide-neutronics │  │  Workshop robots for:               │
+│  /decide-thermal-   │  │  · Fabrication                      │
+│    hydraulics       │  │  · Testing                          │
+│  /decide-power-     │  │  · Integration                      │
+│    generation       │  │  · Commissioning                    │
+│  /review-safety     │  │  · Monitoring                       │
+│  /review-salt-      │  │  · Decommissioning                  │
+│    chemistry        │  └─────────────────────────────────────┘
+│  /review-fuel-cycle │
+│  /review-materials  │
+│  /review-instrumen- │
+│    tation           │
+└─────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│                     INFRASTRUCTURE                              │
+│  Workshop  ·  Fabrication/Testing/Integration/Control tools    │
+│  Data-Store: Literature (external) + Decision & Engineering    │
+│              notes (internal, via /retro-rd)                   │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### Boss Layer
 
 | Skill | Role | What it does |
 |-------|------|--------------|
-| `/plan-program-review` | Program Director | Strategic plan review: milestones, roadmap, phase gating, licensing timelines |
-| `/plan-cto-review` | CTO / Chief Scientist | Technical strategy review: reactor architecture, R&D prioritization, technology readiness |
-| `/review-reactor-design` | Reactor Design Engineer | Core design review: neutronics, thermal-hydraulics, structural design |
-| `/review-safety` | Safety Analyst | Safety analysis review: defense-in-depth, accident sequences, tritium, licensing strategy |
-| `/review-materials` | Materials Engineer | Materials review: alloy corrosion, irradiation embrittlement, graphite lifetime |
-| `/review-fuel-cycle` | Fuel Cycle Chemist | Fuel cycle review: Th-U breeding, Pa-233 management, pyro-processing, safeguards |
-| `/review-salt-chemistry` | Molten Salt Technology Expert | Salt chemistry review: purification, impurity control, handling systems, monitoring |
-| `/review-instrumentation` | I&C Engineer | I&C review: sensor selection, safety systems, tritium measurement, trip logic |
-| `/retro-rd` | R&D Program Manager | R&D retrospective: lessons learned, knowledge transfer, program health |
+| `/boss` | Main Boss | Orchestrates expert decisions + robot fleet; manages funding and data-store |
+| `/plan-program-review` | Program Director | Strategic milestones, roadmap, phase gating, licensing timelines |
+| `/plan-cto-review` | CTO / Chief Scientist | Technical strategy, reactor architecture, R&D prioritization |
+
+### Decision-Making Layer (Expert Specialists)
+
+| Skill | Expert | Domain |
+|-------|--------|--------|
+| `/decide-neutronics` | Neutronics Expert | k_eff, breeding, reactivity coefficients, shutdown margins |
+| `/decide-thermal-hydraulics` | Thermal-Hydraulics Expert | Peak temperatures, freeze margins, natural circulation, decay heat |
+| `/decide-power-generation` | Power Generation Expert | Power cycle selection, turbine sizing, grid interface |
+| `/review-safety` | Reactor Safety Expert | Defense-in-depth, accident sequences, tritium, licensing |
+| `/review-salt-chemistry` | Salt Chemistry Expert | Purification, impurity control, redox, salt handling |
+| `/review-fuel-cycle` | Fuel Cycle Chemist | Th-U breeding, Pa-233, pyro-processing, safeguards |
+| `/review-materials` | Materials Engineer | Alloy corrosion, irradiation embrittlement, graphite |
+| `/review-instrumentation` | I&C Engineer | Sensor selection, safety I&C, tritium measurement, trip logic |
+
+### Execution Layer
+
+| Skill | Role | What it does |
+|-------|------|--------------|
+| `/execute-robot-fleet` | Robot Fleet Coordinator | Orchestrates fabrication, testing, integration, commissioning, monitoring, decommissioning |
+
+### Infrastructure Support
+
+| Skill | Role | What it does |
+|-------|------|--------------|
+| `/retro-rd` | Data-Store / R&D Manager | Captures lessons learned; maintains decision notes and engineering records |
 
 ---
 
-## Domain Coverage
+## Organizational Model
 
-The skills cover the full R&D scope of a TMSR development program:
+A TMSR development company has three functional layers and an infrastructure base:
 
-### Th–U Fuel Cycle
-Closed thorium fuel cycle via pyro-processing. Pa-233 management for U-233 breeding optimization.
-Fission product control (noble gases, lanthanides, noble metals). Nuclear material safeguards.
+### People
 
-### Materials Development
-- **Structural alloys**: Nickel-based alloys (Hastelloy N / modified), corrosion and irradiation data
-- **Graphite moderator**: Irradiation dimensional change, corrosion resistance, lifetime
-- **Carbon-carbon composites**: High-temperature performance, TRL assessment
-- **Fluoride salts**: Purification, impurity control, redox chemistry
+**Decision-Making Experts** advise on all technical choices for the reactor:
+- Neutronics expert — core physics, breeding, safety coefficients
+- Thermal-hydraulics expert — temperatures, flow, heat removal
+- Salt chemistry expert — fluoride salt purification, impurity control
+- Power generation expert — heat-to-electricity conversion, grid interface
+- Reactor safety expert — defense-in-depth, licensing
 
-### Reactor Engineering
-Core design for both **liquid-fuel (LF)** and **solid-fuel (SF)** MSR types.
-Neutronics (breeding ratio, reactivity feedback, Xe control).
-Thermal-hydraulics (peak temperatures, natural circulation, freeze margins).
-Safety analysis (passive safety claims, defense-in-depth, regulatory licensing).
+**Execution — Robot Fleet** carries out physical work in the workshop:
+- Component fabrication, testing, integration
+- System commissioning and continuous monitoring
+- Decommissioning of retired hardware
 
-### Supporting Technologies
-- **Instrumentation & Control**: High-temperature sensors, salt-compatible materials, monitoring
-- **Tritium Management**: Generation, permeation, control, effluent monitoring
-- **Salt Handling Systems**: Purification, storage, transfer, emergency drainage
+**Main Boss** oversees both layers, arbitrates expert disagreements,
+and manages funding and program delivery.
+
+### Infrastructure
+
+**Workshop**: Fabrication, testing, integration, commissioning and monitoring labs.
+**Tools**: Fabrication, Testing, Integration, Commissioning, Control, Monitoring, Decommissioning.
+**Data-Store**:
+- *External*: Literature (ORNL archives, academic papers, via `msr_data_layer` MCP)
+- *Internal*: Office communications (decision-making notes) + Workshop communications (engineering/execution notes)
+
+### Funding
+
+Resource allocation across decision-making staff, robot fleet operation, workshop
+infrastructure, and data-store maintenance — managed by the Main Boss.
 
 ---
 
@@ -82,15 +149,23 @@ cp -Rf . .claude/skills/msr-gstack
 Then add to your project's `CLAUDE.md`:
 ```markdown
 ## msr-gstack skills
-Use these skills for MSR domain expert reviews:
+Use these skills for TMSR domain expert reviews:
+# Boss layer
+- /boss: .claude/skills/msr-gstack/boss/SKILL.md
 - /plan-program-review: .claude/skills/msr-gstack/plan-program-review/SKILL.md
 - /plan-cto-review: .claude/skills/msr-gstack/plan-cto-review/SKILL.md
-- /review-reactor-design: .claude/skills/msr-gstack/review-reactor-design/SKILL.md
+# Decision-making experts
+- /decide-neutronics: .claude/skills/msr-gstack/decide-neutronics/SKILL.md
+- /decide-thermal-hydraulics: .claude/skills/msr-gstack/decide-thermal-hydraulics/SKILL.md
+- /decide-power-generation: .claude/skills/msr-gstack/decide-power-generation/SKILL.md
 - /review-safety: .claude/skills/msr-gstack/review-safety/SKILL.md
-- /review-materials: .claude/skills/msr-gstack/review-materials/SKILL.md
-- /review-fuel-cycle: .claude/skills/msr-gstack/review-fuel-cycle/SKILL.md
 - /review-salt-chemistry: .claude/skills/msr-gstack/review-salt-chemistry/SKILL.md
+- /review-fuel-cycle: .claude/skills/msr-gstack/review-fuel-cycle/SKILL.md
+- /review-materials: .claude/skills/msr-gstack/review-materials/SKILL.md
 - /review-instrumentation: .claude/skills/msr-gstack/review-instrumentation/SKILL.md
+# Execution layer
+- /execute-robot-fleet: .claude/skills/msr-gstack/execute-robot-fleet/SKILL.md
+# Infrastructure / data-store
 - /retro-rd: .claude/skills/msr-gstack/retro-rd/SKILL.md
 ```
 

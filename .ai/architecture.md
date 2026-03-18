@@ -1,11 +1,108 @@
 # msr-gstack: Architecture Overview
 
-This document describes the structure, data flow, and integration points of
-the `msr-gstack` multi-agent organization system.
+This document describes the organizational model, skill structure, data flow, and
+integration points of the `msr-gstack` multi-agent organization system.
 
 ---
 
-## System Overview
+## Organizational Model
+
+`msr-gstack` models a complete **Thorium Molten Salt Reactor (TMSR) development company**
+with three functional layers and an infrastructure base:
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                          MAIN BOSS                                  │
+│          /boss  ·  /plan-program-review  ·  /plan-cto-review        │
+│   Integrates expert decisions; manages funding; arbitrates conflicts │
+└───────────────────────┬─────────────────────────────────────────────┘
+                        │
+           ┌────────────┴────────────┐
+           │                         │
+           ▼                         ▼
+┌──────────────────────┐   ┌─────────────────────────────────────────┐
+│  DECISION MAKING     │   │              EXECUTION                  │
+│                      │   │         /execute-robot-fleet            │
+│  /decide-neutronics  │   │                                         │
+│  /decide-thermal-    │   │  Robot fleet in the Workshop:           │
+│    hydraulics        │   │  · Fabrication (CNC, welding, AM)       │
+│  /decide-power-      │   │  · Testing (metrology, NDT, pressure)   │
+│    generation        │   │  · Integration (assembly, alignment)    │
+│  /review-safety      │   │  · Commissioning (heat-up, hold points) │
+│  /review-salt-       │   │  · Monitoring (sensors, data logging)   │
+│    chemistry         │   │  · Decommissioning (disassembly, waste) │
+│  /review-fuel-cycle  │   └─────────────────────────────────────────┘
+│  /review-materials   │
+│  /review-instrumen-  │
+│    tation            │
+└──────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                        INFRASTRUCTURE                               │
+│                                                                     │
+│  Workshop  ─── Fabrication / Testing / Integration labs            │
+│                Commissioning / Monitoring / Decommissioning labs    │
+│                                                                     │
+│  Tools ──────  Fabrication · Testing · Integration                 │
+│                Commissioning · Control · Monitoring · Decommission │
+│                                                                     │
+│  Data-Store ── External: Literature (ORNL docs, papers)            │
+│           └─── Internal: Decision-making notes (office comms)      │
+│                          Engineering/execution notes (workshop comms│
+│                          → managed via /retro-rd                   │
+│                                                                     │
+│  Funding ────  Resource allocation across all layers               │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Skill Map
+
+| Layer | Skill | Agent Role |
+|-------|-------|-----------|
+| Boss | `boss/SKILL.md` | Main Boss — orchestrates all layers |
+| Boss | `plan-program-review/SKILL.md` | Program Director |
+| Boss | `plan-cto-review/SKILL.md` | CTO / Chief Scientist |
+| Decision | `decide-neutronics/SKILL.md` | Neutronics Expert |
+| Decision | `decide-thermal-hydraulics/SKILL.md` | Thermal-Hydraulics Expert |
+| Decision | `decide-power-generation/SKILL.md` | Power Generation Expert |
+| Decision | `review-safety/SKILL.md` | Reactor Safety Expert |
+| Decision | `review-salt-chemistry/SKILL.md` | Salt Chemistry Expert |
+| Decision | `review-fuel-cycle/SKILL.md` | Fuel Cycle Chemist |
+| Decision | `review-materials/SKILL.md` | Materials Engineer |
+| Decision | `review-instrumentation/SKILL.md` | I&C Engineer |
+| Execution | `execute-robot-fleet/SKILL.md` | Robot Fleet Coordinator |
+| Data-Store | `retro-rd/SKILL.md` | Data-Store / R&D Manager |
+
+---
+
+## Decision–Execution Data Flow
+
+The key protocol: **no execution step proceeds without expert approval.**
+
+```
+Expert Decision                 Execution
+─────────────────               ──────────────────────────────────────
+decide-neutronics ──────────────► execute-robot-fleet: fabricate core
+                   sign-off      component only when neutronics cleared
+decide-thermal-hydraulics ──────► execute-robot-fleet: integrate heat
+                          sign-off  exchanger when TH approved
+review-safety ──────────────────► execute-robot-fleet: commission hold-
+              sign-off             point N only when safety cleared
+                                  ▼
+                            Data-Store (retro-rd)
+                            ← logs all execution records
+                            ← logs all decision notes
+```
+
+**Data-store** captures two streams:
+1. **Office communications** — decision-making notes from expert sessions and Boss reviews
+2. **Workshop communications** — engineering and execution notes from robot fleet activities
+
+---
+
+## MCP Integration
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -15,28 +112,8 @@ the `msr-gstack` multi-agent organization system.
                           │  invokes skill via SKILL.md
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                      msr-gstack                                 │
-│                                                                 │
-│  ┌──────────────────┐  ┌──────────────────┐  ┌─────────────┐  │
-│  │ plan-program-    │  │ plan-cto-review/  │  │  retro-rd/  │  │
-│  │ review/SKILL.md  │  │ SKILL.md          │  │  SKILL.md   │  │
-│  │ (Program Dir.)   │  │ (CTO/Chief Sci.)  │  │ (R&D Mgr.)  │  │
-│  └──────────────────┘  └──────────────────┘  └─────────────┘  │
-│                                                                 │
-│  ┌──────────────────┐  ┌──────────────────┐  ┌─────────────┐  │
-│  │ review-reactor-  │  │ review-safety/    │  │  review-    │  │
-│  │ design/SKILL.md  │  │ SKILL.md          │  │  materials/ │  │
-│  │ (Reactor Eng.)   │  │ (Safety Analyst)  │  │  SKILL.md   │  │
-│  └──────────────────┘  └──────────────────┘  └─────────────┘  │
-│                                                                 │
-│  ┌──────────────────┐  ┌──────────────────┐  ┌─────────────┐  │
-│  │ review-fuel-     │  │ review-salt-      │  │  review-    │  │
-│  │ cycle/SKILL.md   │  │ chemistry/SKILL.md│  │  instrumen- │  │
-│  │ (Fuel Cycle      │  │ (Salt Chem.       │  │  tation/    │  │
-│  │  Chemist)        │  │  Expert)          │  │  SKILL.md   │  │
-│  └──────────────────┘  └──────────────────┘  └─────────────┘  │
-└─────────────────────────────────────────────────────────────────┘
-                          │
+│                   msr-gstack (any skill)                        │
+└─────────────────────────┬───────────────────────────────────────┘
               optional MCP connection
                           │
                           ▼
@@ -45,51 +122,60 @@ the `msr-gstack` multi-agent organization system.
 │                                                                 │
 │  ┌─────────────────────────┐   ┌───────────────────────────┐  │
 │  │  RAG Knowledge Base     │   │  Live Plant Data API      │  │
-│  │  (ORNL MSR archives,    │   │  (sensor readings, alarms, │  │
-│  │   academic papers)      │   │   operational history)     │  │
+│  │  (External data-store:  │   │  (Internal data-store:    │  │
+│  │   ORNL archives,        │   │   sensor readings, alarms,│  │
+│  │   academic papers)      │   │   operational history)    │  │
 │  └─────────────────────────┘   └───────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+| MCP Tool | Layer that uses it | Purpose |
+|----------|--------------------|---------|
+| `get_reactor_status` | Decision / Boss | Cross-check design vs live plant state |
+| `get_sensor_reading` | Decision / Execution | Look up sensor values |
+| `get_all_sensor_readings` | Boss / Monitoring | Full plant snapshot |
+| `get_active_alarms` | Safety / Execution | Active anomalies during safety review |
+| `get_sensor_history` | I&C / Execution | Trend analysis |
+| `ingest_plant_data` | Data-Store / retro-rd | Log execution records to knowledge base |
 
 ---
 
 ## Skill Execution Flow
 
-When an agent invokes a skill, it follows this sequence:
-
 ```
 1. Agent reads SKILL.md
          │
          ▼
-2. Agent adopts expert identity
-   (e.g., "You are a senior Safety Analyst...")
+2. Agent adopts role identity
+   (e.g., "You are the Neutronics Expert at a TMSR company")
          │
          ▼
-3. Agent reads provided document(s)
-   (design report, SAR, test data, etc.)
+3. Agent reads provided documents
+   (design report, test data, work order, status package)
          │
          ▼
 4. Agent works through numbered Steps
-   - Scope identification (Step 1)
-   - Technical analysis (Steps 2–N)
-   - Checklist evaluation (- [ ] items)
+   - Input classification (Step 1)
+   - Domain analysis with - [ ] checklists
          │
          ▼
 5. AskUserQuestion at decision points
    - One question per critical item
-   - Structured format with RECOMMENDATION
+   - Structured format: Context / RECOMMENDATION / Options
          │
          ▼
 6. Optional: query msr_data_layer MCP
-   - get_reactor_status, get_sensor_reading
    - RAG query for ORNL reference data
+   - Live plant data for commissioning/monitoring
          │
          ▼
-7. Output findings classified by severity
-   (CRITICAL / SIGNIFICANT / MINOR)
+7. Output structured decisions
+   GO / NO-GO / CONDITIONAL  (decision skills)
+   APPROVED / HOLD / CONDITIONAL  (execution skills)
+   CRITICAL / SIGNIFICANT / MINOR  (review skills)
          │
          ▼
-8. Summary section
+8. All decisions logged to data-store
 ```
 
 ---
@@ -99,104 +185,75 @@ When an agent invokes a skill, it follows this sequence:
 ```
 msr-gstack/
 │
-├── llms.txt                      # LLM discovery entry point (GEO/AEO)
-├── README.md                     # Human-readable project overview
-├── CLAUDE.md                     # Agent rules, skill registry, usage examples
-├── mcp.json                      # MCP server configuration
+├── llms.txt                         # LLM discovery entry point (GEO/AEO)
+├── README.md                        # Human-readable project overview
+├── CLAUDE.md                        # Agent rules, skill registry, usage examples
+├── mcp.json                         # MCP server configuration
 ├── .gitignore
 │
 ├── .ai/
-│   ├── requirements.md           # Goals, out-of-scope, safety constraints
-│   └── architecture.md           # This file
+│   ├── requirements.md              # Org model, goals, safety constraints
+│   └── architecture.md              # This file
 │
+├── boss/                            # BOSS LAYER
+│   └── SKILL.md                     # Main Boss
 ├── plan-program-review/
-│   └── SKILL.md                  # Program Director skill
+│   └── SKILL.md                     # Program Director (boss support)
 ├── plan-cto-review/
-│   └── SKILL.md                  # CTO / Chief Scientist skill
-├── review-reactor-design/
-│   └── SKILL.md                  # Reactor Design Engineer skill
+│   └── SKILL.md                     # CTO / Chief Scientist (boss support)
+│
+├── decide-neutronics/               # DECISION-MAKING LAYER
+│   └── SKILL.md                     # Neutronics Expert
+├── decide-thermal-hydraulics/
+│   └── SKILL.md                     # Thermal-Hydraulics Expert
+├── decide-power-generation/
+│   └── SKILL.md                     # Power Generation Expert
 ├── review-safety/
-│   └── SKILL.md                  # Safety Analyst skill
-├── review-materials/
-│   └── SKILL.md                  # Materials Engineer skill
-├── review-fuel-cycle/
-│   └── SKILL.md                  # Fuel Cycle Chemist skill
+│   └── SKILL.md                     # Reactor Safety Expert
 ├── review-salt-chemistry/
-│   └── SKILL.md                  # Molten Salt Technology Expert skill
+│   └── SKILL.md                     # Salt Chemistry Expert
+├── review-fuel-cycle/
+│   └── SKILL.md                     # Fuel Cycle Chemist
+├── review-materials/
+│   └── SKILL.md                     # Materials Engineer
 ├── review-instrumentation/
-│   └── SKILL.md                  # I&C Engineer skill
-└── retro-rd/
-    └── SKILL.md                  # R&D Program Manager skill
+│   └── SKILL.md                     # I&C Engineer
+│
+├── execute-robot-fleet/             # EXECUTION LAYER
+│   └── SKILL.md                     # Robot Fleet Coordinator
+│
+└── retro-rd/                        # INFRASTRUCTURE / DATA-STORE
+    └── SKILL.md                     # Data-Store / R&D Manager
 ```
-
----
-
-## Skill Format
-
-Each `SKILL.md` is structured as follows:
-
-```
-┌─────────────────────────────────┐
-│  YAML Frontmatter               │
-│  (name, version, description,   │
-│   allowed-tools)                │
-├─────────────────────────────────┤
-│  Role Definition                │
-│  (expert identity, concerns)    │
-├─────────────────────────────────┤
-│  Step 1: Scope identification   │
-│  Step 2: Primary analysis       │
-│  Step 3: Secondary analysis     │
-│  ...                            │
-│  Step N: Output Findings        │
-├─────────────────────────────────┤
-│  Important Rules                │
-└─────────────────────────────────┘
-```
-
----
-
-## MCP Integration
-
-When the `msr_data_layer` MCP server is running and connected, skills can use
-these tools during their review workflows:
-
-| MCP Tool | When skills use it |
-|----------|--------------------|
-| `get_reactor_status` | Cross-check design parameters against live plant state |
-| `get_sensor_reading` | Look up specific sensor values for context |
-| `get_all_sensor_readings` | Get full plant snapshot for retrospectives |
-| `get_active_alarms` | Check for active anomalies during safety review |
-| `get_sensor_history` | Review trends for instrumentation analysis |
-| `ingest_plant_data` | Store reviewed findings in the knowledge base |
-
-MCP server setup: see `mcp.json` in this repo root and
-https://github.com/pranavkantgaur/msr_data_layer for server installation.
 
 ---
 
 ## Skill Interaction Patterns
 
-### Single-skill review (most common)
+### Full design review (parallel multi-expert)
 ```
-User: "Review this neutronics report"
-  → Invoke: review-reactor-design/SKILL.md
-```
-
-### Parallel multi-skill review (advanced)
-```
-User: "Full design review of this SAR chapter"
-  → Session 1: review-reactor-design/SKILL.md
-  → Session 2: review-safety/SKILL.md
-  → Session 3: review-materials/SKILL.md
-  (run simultaneously in three separate Claude sessions)
+Parallel sessions, same design document:
+  Session 1: decide-neutronics/SKILL.md
+  Session 2: decide-thermal-hydraulics/SKILL.md
+  Session 3: review-safety/SKILL.md
+  Session 4: review-materials/SKILL.md
+  → Results collected by: boss/SKILL.md
 ```
 
-### Sequential program review (program management)
+### Workshop execution flow (sequential)
 ```
-Step 1: plan-program-review/SKILL.md  → identify strategic gaps
-Step 2: plan-cto-review/SKILL.md      → validate technical choices
-Step 3: retro-rd/SKILL.md             → capture lessons from prior phases
+Step 1: decide-neutronics/SKILL.md     → neutronics sign-off
+Step 2: decide-thermal-hydraulics/SKILL.md → TH sign-off
+Step 3: review-safety/SKILL.md         → safety clearance
+Step 4: execute-robot-fleet/SKILL.md   → execute fabrication/integration
+Step 5: retro-rd/SKILL.md             → log engineering notes to data-store
+```
+
+### Program status review
+```
+Step 1: boss/SKILL.md     → synthesize all expert inputs
+Step 2: plan-program-review/SKILL.md → validate schedule and milestones
+Step 3: retro-rd/SKILL.md → capture decisions in data-store
 ```
 
 ---
@@ -205,9 +262,10 @@ Step 3: retro-rd/SKILL.md             → capture lessons from prior phases
 
 | Decision | Rationale |
 |----------|-----------|
-| One SKILL.md per role | Keeps expert identity focused; avoids generalist mode |
-| `AskUserQuestion` at decisions | Human stays in the loop for safety-relevant choices |
-| Severity classification | Consistent CRITICAL/SIGNIFICANT/MINOR triage |
-| No code in this repo | Skills are prompts, not programs; zero dependency risk |
-| MCP as optional layer | Works without MCP; richer with it |
-| gstack pattern | Battle-tested multi-agent framework with known properties |
+| 3-layer org model (Boss / Experts / Execution) | Mirrors how a real TMSR company operates |
+| No execution without expert approval | Safety boundary; prevents hardware errors |
+| Separate decide-* skills for neutronics, TH, power gen | Focused expert identity vs. combined review |
+| execute-robot-fleet covers all 6 workshop activities | Single execution coordinator; avoids fragmentation |
+| retro-rd doubles as data-store manager | Lessons-learned IS the data-store update |
+| MCP as optional layer | Works standalone; richer with live plant data |
+| No code in this repo | Skills are prompts, not programs |

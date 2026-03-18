@@ -83,7 +83,7 @@ If nickel-based alloys or other structural metals are discussed:
 - [ ] Is embrittlement (Charpy impact energy or fracture toughness reduction) characterized at
   representative fluence?
   - Hastelloy N irradiation embrittlement becomes significant above ~1 × 10²² n/cm² (E > 1 MeV);
-    this threshold is based on ORNL MSRE/MSRE program experience (see ORNL-4173, ORNL-4449)
+    this threshold is based on ORNL MSRE program experience (see ORNL-4173, ORNL-4449)
 - [ ] Is helium generation from (n,α) reactions considered? Helium bubble formation leads to
   swelling and grain boundary failure at high fluence.
 - [ ] Are replacement intervals or design lifetime limits derived from the irradiation data?

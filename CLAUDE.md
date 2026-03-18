@@ -29,14 +29,22 @@ cp -Rf . .claude/skills/msr-gstack
 Then add to your project's `CLAUDE.md`:
 ```markdown
 ## msr-gstack skills
+# Boss layer
+- /boss: .claude/skills/msr-gstack/boss/SKILL.md
 - /plan-program-review: .claude/skills/msr-gstack/plan-program-review/SKILL.md
 - /plan-cto-review: .claude/skills/msr-gstack/plan-cto-review/SKILL.md
-- /review-reactor-design: .claude/skills/msr-gstack/review-reactor-design/SKILL.md
+# Decision-making experts
+- /decide-neutronics: .claude/skills/msr-gstack/decide-neutronics/SKILL.md
+- /decide-thermal-hydraulics: .claude/skills/msr-gstack/decide-thermal-hydraulics/SKILL.md
+- /decide-power-generation: .claude/skills/msr-gstack/decide-power-generation/SKILL.md
 - /review-safety: .claude/skills/msr-gstack/review-safety/SKILL.md
-- /review-materials: .claude/skills/msr-gstack/review-materials/SKILL.md
-- /review-fuel-cycle: .claude/skills/msr-gstack/review-fuel-cycle/SKILL.md
 - /review-salt-chemistry: .claude/skills/msr-gstack/review-salt-chemistry/SKILL.md
+- /review-fuel-cycle: .claude/skills/msr-gstack/review-fuel-cycle/SKILL.md
+- /review-materials: .claude/skills/msr-gstack/review-materials/SKILL.md
 - /review-instrumentation: .claude/skills/msr-gstack/review-instrumentation/SKILL.md
+# Execution layer
+- /execute-robot-fleet: .claude/skills/msr-gstack/execute-robot-fleet/SKILL.md
+# Infrastructure / data-store
 - /retro-rd: .claude/skills/msr-gstack/retro-rd/SKILL.md
 ```
 
@@ -72,41 +80,72 @@ cd ../msr_data_layer && pip install -r requirements_mcp.txt
 
 ## Available Skills
 
-Use these skills to invoke a specialist agent for specific MSR tasks:
+Skills are organized by the three layers of the TMSR company organizational model:
+
+### Boss Layer
 
 | Skill | Role | What it does |
 |-------|------|--------------|
+| `/boss` | Main Boss | Orchestrates decision-makers + robot fleet; manages funding, data-store, conflict resolution |
 | `/plan-program-review` | Program Director | Strategic plan review: milestones, roadmap, phase gating, licensing timelines, resource allocation |
-| `/plan-cto-review` | CTO / Chief Scientist | Technical strategy review: reactor architecture, technology readiness, R&D prioritization, key assumptions |
-| `/review-reactor-design` | Reactor Design Engineer | Core design review: neutronics, thermal-hydraulics, structural design, internal consistency |
-| `/review-safety` | Safety Analyst | Safety analysis review: defense-in-depth, accident sequences, passive safety claims, tritium, licensing |
-| `/review-materials` | Materials Engineer | Materials review: alloy corrosion, irradiation embrittlement, graphite lifetime, salt compatibility |
-| `/review-fuel-cycle` | Fuel Cycle Chemist | Fuel cycle review: Th-U breeding, Pa-233 management, fission product removal, pyro-processing, safeguards |
-| `/review-salt-chemistry` | Molten Salt Technology Expert | Salt chemistry review: purification procedures, impurity limits, handling systems, online monitoring |
-| `/review-instrumentation` | I&C Engineer | I&C review: sensor selection, reactor monitoring, safety I&C, tritium measurement, trip logic |
-| `/retro-rd` | R&D Program Manager | R&D retrospective: lessons learned, knowledge transfer, program health, forward priorities |
+| `/plan-cto-review` | CTO / Chief Scientist | Technical strategy review: reactor architecture, technology readiness, R&D prioritization |
+
+### Decision-Making Layer (Expert Specialists)
+
+| Skill | Role | What it does |
+|-------|------|--------------|
+| `/decide-neutronics` | Neutronics Expert | k_eff, reactivity coefficients, breeding ratios, shutdown margins, hardware neutronics sign-off |
+| `/decide-thermal-hydraulics` | Thermal-Hydraulics Expert | Peak temperatures, freeze margins, natural circulation, decay heat removal, TH sign-off |
+| `/decide-power-generation` | Power Generation Expert | Power cycle selection, turbine sizing, grid interface, BoP sign-off |
+| `/review-safety` | Reactor Safety Expert | Defense-in-depth, accident sequences, passive safety claims, tritium, licensing |
+| `/review-salt-chemistry` | Salt Chemistry Expert | Purification procedures, impurity limits, salt handling systems, online monitoring |
+| `/review-fuel-cycle` | Fuel Cycle Chemist | Th-U breeding, Pa-233 management, fission product removal, pyro-processing, safeguards |
+| `/review-materials` | Materials Engineer | Alloy corrosion, irradiation embrittlement, graphite lifetime, salt compatibility |
+| `/review-instrumentation` | I&C Engineer | Sensor selection, reactor monitoring, safety I&C, tritium measurement, trip logic |
+
+### Execution Layer
+
+| Skill | Role | What it does |
+|-------|------|--------------|
+| `/execute-robot-fleet` | Robot Fleet Coordinator | Orchestrates fabrication, testing, integration, commissioning, monitoring, decommissioning |
+
+### Infrastructure / Data-Store
+
+| Skill | Role | What it does |
+|-------|------|--------------|
+| `/retro-rd` | Data-Store Manager / R&D Program Manager | R&D retrospective: lessons learned, decision notes, engineering records, knowledge transfer |
 
 ## Skill Locations
 
 ```
 msr-gstack/
-├── plan-program-review/     # /plan-program-review skill
+├── boss/                        # /boss skill (Main Boss)
 │   └── SKILL.md
-├── plan-cto-review/         # /plan-cto-review skill
+├── plan-program-review/         # /plan-program-review skill (Program Director)
 │   └── SKILL.md
-├── review-reactor-design/   # /review-reactor-design skill
+├── plan-cto-review/             # /plan-cto-review skill (CTO / Chief Scientist)
 │   └── SKILL.md
-├── review-safety/           # /review-safety skill
+├── decide-neutronics/           # /decide-neutronics skill (Neutronics Expert)
 │   └── SKILL.md
-├── review-materials/        # /review-materials skill
+├── decide-thermal-hydraulics/   # /decide-thermal-hydraulics skill (TH Expert)
 │   └── SKILL.md
-├── review-fuel-cycle/       # /review-fuel-cycle skill
+├── decide-power-generation/     # /decide-power-generation skill (Power Gen Expert)
 │   └── SKILL.md
-├── review-salt-chemistry/   # /review-salt-chemistry skill
+├── review-safety/               # /review-safety skill (Reactor Safety Expert)
 │   └── SKILL.md
-├── review-instrumentation/  # /review-instrumentation skill
+├── review-salt-chemistry/       # /review-salt-chemistry skill (Salt Chemistry Expert)
 │   └── SKILL.md
-└── retro-rd/                # /retro-rd skill
+├── review-fuel-cycle/           # /review-fuel-cycle skill (Fuel Cycle Chemist)
+│   └── SKILL.md
+├── review-materials/            # /review-materials skill (Materials Engineer)
+│   └── SKILL.md
+├── review-instrumentation/      # /review-instrumentation skill (I&C Engineer)
+│   └── SKILL.md
+├── execute-robot-fleet/         # /execute-robot-fleet skill (Robot Fleet Coordinator)
+│   └── SKILL.md
+├── retro-rd/                    # /retro-rd skill (Data-Store / R&D Manager)
+│   └── SKILL.md
+└── review-reactor-design/       # legacy combined neutronics+TH review
     └── SKILL.md
 ```
 

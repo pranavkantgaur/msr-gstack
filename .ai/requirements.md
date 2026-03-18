@@ -7,30 +7,70 @@ Read it before making any changes to skills, workflows, or documentation.
 
 ## Purpose
 
-`msr-gstack` is a **read-only collection of AI agent skill definitions** for companies
-developing Molten Salt Reactor (MSR) systems with a focus on thorium energy utilization.
+`msr-gstack` is a **collection of AI agent skill definitions** that models the complete
+organizational structure of a **Thorium Molten Salt Reactor (TMSR) development company**.
 
 It does **not** contain reactor simulation code, hardware specifications, safety-critical
 control software, or classified nuclear material.
+
+The organizational model has three functional layers and an infrastructure base:
+
+### People
+
+**Decision-Making Experts** — five specialists who provide authoritative technical judgements:
+1. **Neutronics Expert** — criticality, breeding, reactivity coefficients, shutdown margins
+2. **Thermal-Hydraulics Expert** — temperatures, flow, decay heat removal, freeze margins
+3. **Salt Chemistry Expert** — fluoride salt purification, impurity control, redox chemistry
+4. **Power Generation Expert** — power cycle selection, turbine sizing, grid interface
+5. **Reactor Safety Expert** — defense-in-depth, accident sequences, licensing strategy
+
+**Execution — Robot Fleet** — performs all physical workshop activities:
+- Component fabrication, testing, integration
+- System commissioning and continuous monitoring
+- Decommissioning of retired hardware
+
+**Main Boss** — oversees and integrates both layers; arbitrates expert conflicts;
+manages funding and organizational priorities.
+
+### Infrastructure
+
+**Workshop**: Facility for fabrication, testing, integration, commissioning, and monitoring.
+**Tools**: Fabrication, Testing, Integration, Commissioning, Control, Monitoring, Decommissioning tools.
+**Data-Store**:
+- *External sources*: Literature (ORNL MSR archives, academic papers)
+- *Internal sources*:
+  - Office communications: Decision-making notes
+  - Workshop communications: Engineering and execution notes
+
+### Funding
+
+Resource allocation across decision-making staff, robot fleet, workshop infrastructure,
+and data-store maintenance.
 
 ---
 
 ## High-Level Goals
 
-1. **Enable domain-expert AI reviews** — Give any AI assistant the structured identity,
-   checklist, and decision workflow of a specific MSR engineering expert.
+1. **Model the full TMSR company organization** — Skills cover all three layers (Boss,
+   Decision-Making Experts, Robot Fleet Execution) and the infrastructure (Workshop,
+   Tools, Data-Store, Funding).
 
-2. **Cover the full TMSR R&D scope** — Skills span all key areas of the SINAP TMSR
-   Pioneer Program: fuel cycle, materials, reactor design, safety, salt chemistry,
-   instrumentation, and program management.
+2. **Enable domain-expert AI decisions** — Each decision-making expert skill produces
+   structured GO / NO-GO / CONDITIONAL decisions, not just review findings.
 
-3. **Integrate with the msr_data_layer MCP server** — When the `msr_data_layer` MCP
-   server is connected, skills can query ORNL archival documents and live plant sensor
-   data as part of their review workflows.
+3. **Gate robot fleet execution on expert approval** — The `execute-robot-fleet` skill
+   enforces that no fabrication, testing, integration, commissioning, or decommissioning
+   step proceeds without the relevant expert sign-offs.
 
-4. **Follow the gstack pattern** — Each SKILL.md is self-contained: YAML frontmatter,
-   role definition, numbered workflow steps, domain checklists, severity classification,
-   and `AskUserQuestion` decision points.
+4. **Maintain a complete data-store** — All decisions (office communications) and execution
+   records (workshop communications) must be logged; `retro-rd` captures lessons learned.
+
+5. **Integrate with the msr_data_layer MCP server** — When connected, skills can query
+   ORNL archival documents and live plant sensor data as part of their workflows.
+
+6. **Follow the gstack pattern** — Each SKILL.md is self-contained: YAML frontmatter,
+   role definition, numbered workflow steps, domain checklists, and `AskUserQuestion`
+   decision points.
 
 ---
 

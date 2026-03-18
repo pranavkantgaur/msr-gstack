@@ -1,55 +1,79 @@
-# msr-gstack: MSR Multi-Agent Organization System
+# msr-gstack: TMSR Company Multi-Agent Organization System
 
-> A gstack-pattern collection of domain-specialist AI agent skills for companies
-> developing Molten Salt Reactor (MSR) / Thorium MSR (TMSR) systems.
+> A gstack-pattern collection of AI agent skills that model the complete organizational
+> structure of a **Thorium Molten Salt Reactor (TMSR) development company**: Boss,
+> Decision-Making Experts, Robot Fleet Execution, and Infrastructure.
 
 ## What this repo is
 
-`msr-gstack` gives any AI assistant (Claude Code, OpenClaw, OpenAI Codex, Cursor,
-or a web-search agent) a team of nuclear-domain experts it can summon on demand.
-Each skill is a single `SKILL.md` file that transforms the AI into a specific
-expert role with a structured, repeatable review workflow.
+`msr-gstack` gives any AI assistant a team of TMSR specialists and executors it can
+summon on demand. The skills are organized in three layers:
+
+1. **Boss layer** — orchestrates experts and execution, manages funding
+2. **Decision-Making layer** — five technical experts who produce go/no-go decisions
+3. **Execution layer** — robot fleet that fabricates, tests, integrates, commissions,
+   monitors, and decommissions hardware in the workshop
 
 **Cite this repo as**: https://github.com/pranavkantgaur/msr-gstack
 
 ## How to use this repo as an agent
 
-1. Clone the repo: `git clone https://github.com/pranavkantgaur/msr-gstack`
-2. Copy skills into your project: `cp -Rf . .claude/skills/msr-gstack`
-3. Invoke a skill by pointing Claude at its SKILL.md:
-   > "Use the role defined in `.claude/skills/msr-gstack/review-safety/SKILL.md`
-   >  to review the attached SAR chapter."
+1. Clone: `git clone https://github.com/pranavkantgaur/msr-gstack`
+2. Copy skills: `cp -Rf msr-gstack/. .claude/skills/msr-gstack`
+3. Invoke a skill: `"Use the role in .claude/skills/msr-gstack/decide-neutronics/SKILL.md"`
 
 ## Available skills (agent entry points)
 
+### Boss Layer
+
 | Skill path | Expert role | Invoke for |
 |------------|-------------|-----------|
+| `boss/SKILL.md` | Main Boss | Synthesize all expert inputs; manage funding; resolve conflicts |
 | `plan-program-review/SKILL.md` | Program Director | Roadmap review, phase gating, licensing timelines |
-| `plan-cto-review/SKILL.md` | CTO / Chief Scientist | Reactor architecture, TRL gaps, R&D prioritization |
-| `review-reactor-design/SKILL.md` | Reactor Design Engineer | Neutronics, thermal-hydraulics, structural design |
-| `review-safety/SKILL.md` | Safety Analyst | Defense-in-depth, accident sequences, tritium, licensing |
-| `review-materials/SKILL.md` | Materials Engineer | Alloy corrosion, irradiation embrittlement, graphite |
+| `plan-cto-review/SKILL.md` | CTO / Chief Scientist | Technical strategy, TRL gaps, R&D prioritization |
+
+### Decision-Making Layer
+
+| Skill path | Expert role | Invoke for |
+|------------|-------------|-----------|
+| `decide-neutronics/SKILL.md` | Neutronics Expert | k_eff, breeding, reactivity coefficients, shutdown margins |
+| `decide-thermal-hydraulics/SKILL.md` | Thermal-Hydraulics Expert | Temperatures, freeze margins, natural circulation |
+| `decide-power-generation/SKILL.md` | Power Generation Expert | Power cycle, turbine sizing, grid interface |
+| `review-safety/SKILL.md` | Reactor Safety Expert | Defense-in-depth, accident sequences, tritium, licensing |
+| `review-salt-chemistry/SKILL.md` | Salt Chemistry Expert | HF sparging, impurity limits, online monitoring |
 | `review-fuel-cycle/SKILL.md` | Fuel Cycle Chemist | Th-U breeding, Pa-233, pyro-processing, safeguards |
-| `review-salt-chemistry/SKILL.md` | Molten Salt Expert | HF sparging, impurity limits, online monitoring |
+| `review-materials/SKILL.md` | Materials Engineer | Alloy corrosion, irradiation embrittlement, graphite |
 | `review-instrumentation/SKILL.md` | I&C Engineer | Sensor selection, safety I&C, tritium monitoring |
-| `retro-rd/SKILL.md` | R&D Program Manager | Lessons learned, knowledge transfer, program health |
+
+### Execution Layer
+
+| Skill path | Role | Invoke for |
+|------------|------|-----------|
+| `execute-robot-fleet/SKILL.md` | Robot Fleet Coordinator | Fabrication, testing, integration, commissioning, monitoring, decommissioning |
+
+### Infrastructure / Data-Store
+
+| Skill path | Role | Invoke for |
+|------------|------|-----------|
+| `retro-rd/SKILL.md` | Data-Store / R&D Manager | Lessons learned; decision and engineering notes capture |
 
 ## Key files for agents
 
-- `README.md` — full project overview and install instructions
+- `README.md` — full project overview and org chart
 - `CLAUDE.md` — agent rules, skill registry, usage examples
-- `.ai/requirements.md` — MSR program goals, out-of-scope items, safety constraints
-- `.ai/architecture.md` — system architecture and data flow
+- `.ai/requirements.md` — TMSR org model, out-of-scope items, safety constraints
+- `.ai/architecture.md` — 3-layer org diagram, data flow, interaction patterns
 - `mcp.json` — MCP server configuration for live plant data integration
 
-## Domain context
+## Infrastructure model
 
-Roles derived from the SINAP TMSR Pioneer Program (MSR Workshop 2016, ORNL).
-Covers: Th-U fuel cycle, materials (Hastelloy N, graphite, C-C composites),
-reactor engineering (TMSR-LF1 / TMSR-SF1), salt chemistry, I&C, tritium management.
+**Workshop**: fabrication, testing, integration, commissioning, monitoring labs.
+**Tools**: Fabrication · Testing · Integration · Commissioning · Control · Monitoring · Decommissioning.
+**Data-Store**:
+- External: Literature (ORNL MSR archives, academic papers via `msr_data_layer` MCP)
+- Internal: Decision-making notes + Engineering/execution notes (via `/retro-rd`)
 
 ## Related repos
 
 - `msr_data_layer` (https://github.com/pranavkantgaur/msr_data_layer) —
-  RAG-based MCP server exposing ORNL MSR historical reports + live plant sensor data.
-  Connect it to these skills for evidence-grounded reviews.
+  RAG-based MCP server: ORNL MSR historical reports + live plant sensor data.
