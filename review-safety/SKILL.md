@@ -65,18 +65,54 @@ MSR designs typically have different barriers than LWRs. Identify and evaluate:
 - [ ] Are all three barriers identified and their integrity requirements stated?
 - [ ] Are there any identified failure modes that bypass two or more barriers simultaneously?
 
+#### MSRE Containment Reference Architecture
+The MSRE demonstrated a multi-layer passive containment concept that informs baseline design:
+- **Thermal shield**: double-walled stainless steel vessel surrounding the reactor, with annulus
+  filled with water and carbon steel balls for primary neutron shielding; also provides structural
+  support for the reactor vessel.
+- **Containment vessel**: cylindrical steel vessel (24 ft diameter) housing the primary circuit;
+  later extended and stress-relieved by gas heating. Located inside an outer cylindrical steel
+  shielding tank.
+- **Biological shielding**: lower annulus between shielding tank and vessel filled with magnetite
+  sand and water; upper portion filled with magnetite concrete. Containment cover consists of
+  two layers of 3½ ft-thick magnetite concrete blocks separated by a welded stainless steel
+  membrane.
+- **Pressure-tight cells**: fuel storage cell and reactor cell lined with stainless steel backed
+  by heavily reinforced concrete, covered with two layers of reinforced concrete blocks separated
+  by a welded stainless steel membrane seal.
+- [ ] Does the design include equivalent layered containment (thermal shield, pressure-tight cell,
+  biological shielding) with each layer's integrity requirements documented?
+
 ### 2.2 Passive Safety Features
 Evaluate passive safety claims:
 - [ ] **Negative temperature coefficient**: Is the negative fuel/salt temperature coefficient
       quantified and confirmed negative at ALL operating conditions including startup and shutdown?
       (A positive coefficient at cold conditions can create startup instability.)
-- [ ] **Passive drainage**: For LF designs with freeze valves — what initiates drainage?
-      Is the initiator passive (loss of power to cooling = valve melts = drain)? Is the drain
-      tank geometry demonstrated to be subcritical in all credible configurations (including
-      partial fill, foam, splashing)?
+- [ ] **Passive drainage via gravity**: For LF designs — are fuel storage tanks positioned
+      **below the reactor** so that gravity alone drains fuel from the reactor upon freeze valve
+      opening? MSRE required considerable excavation at the fuel storage cell to achieve the
+      elevation difference needed for gravity drain.
+      Is the drain tank geometry demonstrated to be subcritical in all credible configurations
+      (including partial fill, foam, splashing)?
+- [ ] **Freeze valve initiation**: Is freeze valve cooling provided by an active system (requiring
+      power)? Loss of cooling → valve melts → passive drain. Confirm that the freeze valve responds
+      correctly on loss of power.
 - [ ] **Residual heat removal**: Can decay heat be removed passively without AC power, active
       pumping, or operator action for at least 72 hours?
+  - MSRE fuel storage tanks used bayonet tubes and a steam dome to remove fission product
+    decay heat by flashing water to steam — a passive mechanism; verify equivalent is provided.
 - [ ] Are all passive safety claims supported by analysis (not just assertion)?
+
+### 2.3 Remote Replacement Design
+Remote replacement is a fundamental design principle for MSR components in the radioactive
+primary circuit:
+- [ ] Is **all equipment in the reactor cell** designed for remote replacement?
+  - MSRE objective: remote replacement of all reactor cell equipment. Freeze flanges in the
+    fuel salt piping were the key enabling feature, permitting removal of major components
+    (heat exchanger, pump) without breaking primary circuit integrity permanently.
+- [ ] Are assembly fixtures described that allow accurate pre-positioning of components outside
+  the cell (using optical tooling or equivalent) before installation?
+- [ ] Is a remote-handling tool inventory defined for each replaceable component?
 
 ---
 

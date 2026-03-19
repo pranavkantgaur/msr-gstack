@@ -60,6 +60,9 @@ If nickel-based alloys or other structural metals are discussed:
 ### 2.1 Alloy Identification
 - [ ] Is the specific alloy designation given (e.g., Hastelloy N / UNS N10003, modified Hastelloy N,
       or another candidate alloy)?
+  - **Hastelloy N** (nickel-molybdenum alloy, developed at Oak Ridge) demonstrated good
+    resistance to corrosion attack by fluoride salts up to 1500°F (~816°C) in MSRE service
+    (ORNL-4449). It is the baseline structural alloy for fluoride MSR service.
 - [ ] Is there a clear specification or procurement standard referenced?
 - [ ] If a modified alloy is proposed (e.g., additions of Ti, Nb for irradiation resistance):
       are composition limits specified and is there data showing the modification achieves its goal?
@@ -94,6 +97,19 @@ If nickel-based alloys or other structural metals are discussed:
   RCC-MRx, or other)?
 - [ ] Are thermal fatigue effects assessed for components subject to thermal cycling?
 
+### 2.5 Fabrication of Hastelloy-N Components
+The MSRE demonstrated that Hastelloy-N presents no more fabrication challenges than other
+high-nickel alloys or stainless steel — this baseline should inform process planning:
+- [ ] Are **cold-pressing / cold-forming** procedures qualified for Hastelloy-N alloy plate?
+  - MSRE dished vessel heads and fuel inlet flow distribution channels were cold-pressed
+    from 1⅛ inch-thick Hastelloy-N plates; most Hastelloy-N parts were cold-formed.
+    Verify forming does not introduce defects or unacceptable residual stresses.
+- [ ] Is a **comprehensive weld quality program** in place for all Hastelloy-N welds?
+  - MSRE made thousands of high-integrity reactor-quality welds; the history of **each
+    weld was recorded for future reference**. This traceability is mandatory.
+  - Verify: WPS, WQR, weld traveler system, and NDE records are all logged to the data-store.
+- [ ] Are weld joint designs compatible with remote repair (for activated components)?
+
 ---
 
 ## Step 3: Graphite Moderator Review
@@ -102,10 +118,18 @@ If graphite is a moderator or structural component:
 
 ### 3.1 Graphite Grade and Purity
 - [ ] Is the specific graphite grade identified (e.g., nuclear-grade IG-110, NBG-17, or equivalent)?
-- [ ] Is the graphite open porosity and permeability specified?
-  - For liquid-fuel designs: graphite in contact with fuel salt must have low permeability to
-    prevent salt impregnation (typically require treated/sealed graphite or gas-pressure barriers)
+- [ ] Is the graphite **low salt absorption** and **low gas permeability** confirmed?
+  - MSRE required graphite with low salt absorption (to prevent fuel impregnation into the
+    moderator) and low permeability to fission product gases. These properties were achieved
+    with a commercially produced, precision-machined grade specifically developed for MSRE.
+  - The MSRE core assembled ~600 vertical graphite bars in a graphite lattice; examine
+    this as a reference configuration.
+- [ ] Is the graphite open porosity and permeability specified with numeric limits?
+  - (typically require treated/sealed graphite or gas-pressure barriers for liquid-fuel designs)
 - [ ] Is boron equivalent impurity content specified and within limits for the neutron balance?
+- [ ] Was graphite **core assembly performed in a clean room** environment?
+  - MSRE assembled the graphite core on a lattice within a clean room to prevent contamination
+    by particulate or moisture. Clean room assembly is a requirement for graphite core modules.
 
 ### 3.2 Irradiation Dimensional Change
 - [ ] Is the graphite irradiation behavior (dimensional change vs fast neutron fluence) characterized?
@@ -180,4 +204,10 @@ If no issues: output `Materials Review: No issues found.`
   must have embrittlement data at the design fluence.
 - **Graphite lifetime limits the reactor overhaul interval.** If graphite replacement is not
   designed in, it becomes a program-ending maintenance problem.
+- **Weld records are non-negotiable.** The MSRE recorded the history of every reactor-quality
+  weld. Any design that does not have 100% weld traceability has an unacceptable quality gap.
+- **MSRE validation baseline.** Hastelloy-N specimens removed from the MSRE fissioning fuel
+  stream after 6000+ hours showed no deleterious corrosion or structural change. Use this
+  as the minimum validation evidence threshold; designs claiming longer lifetimes must
+  provide additional data beyond the MSRE baseline.
 - **One critical finding = one AskUserQuestion.** Never batch critical findings.

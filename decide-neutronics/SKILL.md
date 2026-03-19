@@ -100,6 +100,38 @@ Flag any positive coefficient as a **CRITICAL** finding immediately.
       depletion calculation?
 - [ ] Is fission product buildup (Xe, Sm, lanthanide poisons) tracked and included?
 
+### 3.1 Gaseous Fission Product Removal
+Circulating liquid-fuel designs (like the MSRE) generate gaseous fission products (primarily
+Xe-135, Kr-85) that enter the gas space above the salt in the pump bowl. Xenon-135 is the
+dominant neutron poison in operating reactors (~3% Δk/k at equilibrium).
+- [ ] Is the gaseous fission product removal system designed into the primary loop
+      (e.g., off-gas port on the pump bowl or equivalent)?
+- [ ] Is the Xe-135 stripping efficiency quantified and used as input to the neutronics
+      depletion calculation? (Lower stripping efficiency = higher Xe poison load = lower k_eff)
+- [ ] Is the off-gas system sized for the equilibrium fission gas production rate?
+- [ ] Is the impact of loss of off-gas removal (full Xe buildup) analyzed as an accident scenario?
+
+### 3.2 Online Fuel Sampling and Enrichment
+For circulating-fuel designs, online sampling allows real-time chemistry tracking and
+online enrichment eliminates the need for large excess reactivity at beginning of life.
+The MSRE demonstrated this with its sampler-enricher device (>300 samples obtained routinely;
+three enrichments performed during operation).
+- [ ] Is an online fuel sampling capability specified?
+  - Sampling method must allow chemistry and fissile content measurement without
+    interrupting operation or contaminating the salt.
+- [ ] Is an online enrichment (or fissile addition) capability included?
+  - Online enrichment eliminates the need for excess built-in reactivity, which
+    simplifies the control system and improves safety margins.
+- [ ] Is the fuel enrichment history logged to the data-store for neutronics accountability?
+
+### 3.3 Operational Data Collection
+The MSRE used a high-speed digital computer to collect and display reactor data and
+perform online calculations. The computer did **not** exercise direct control.
+- [ ] Is there an online data collection system that provides real-time neutronics parameters
+      (power level, control rod positions, reactivity balance)?
+- [ ] Is the reactor instrumentation and control system designed with digital monitoring
+      separate from the direct control system (fail-safe separation)?
+
 Breeding decision required if NBR is below target or above uncertainty band:
 ```
 Breeding performance issue: NBR = [X] ± [Y]; target = [Z].

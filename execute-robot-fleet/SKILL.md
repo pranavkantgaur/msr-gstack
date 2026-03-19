@@ -73,13 +73,22 @@ For each fabrication work order:
 - [ ] Material certificate (heat/lot traceability) available and reviewed
 - [ ] Fabrication tool qualification status confirmed (calibrated, within certification date)
 - [ ] Radiation dose / contamination controls in place (for active or activated materials)
+- [ ] For **graphite core components**: clean room environment confirmed before assembly begins
+  - MSRE assembled ~600 vertical graphite bars within a clean room on a graphite lattice.
+    Clean room assembly prevents salt-permeability-affecting contamination of graphite.
 
 ### 2.2 Fabrication Execution Steps
 1. Load raw materials into fabrication queue
 2. Execute machining / welding / forming operations per work instructions
+   - For Hastelloy-N: cold-pressing or cold-forming of plate components is standard; verify
+     no forming cracks before proceeding
 3. Record dimensional measurements at each checkpoint (log to data-store)
 4. Perform in-process NDT (non-destructive testing) at required hold points
 5. Final dimensional inspection: record as-built dimensions
+6. **Assign a unique weld ID to every reactor-quality weld; record the complete history of
+   each weld (WPS reference, welder ID, NDE results) in the data-store**
+   - MSRE practice: thousands of high-integrity welds made; history of each recorded.
+     This traceability is a quality and regulatory requirement.
 
 ### 2.3 Post-Fabrication Hold Points
 - [ ] **Dimensional check against design drawings** — within tolerance?
@@ -139,13 +148,26 @@ For each integration work order:
 - [ ] Integration sequence is approved and matches the current design baseline
 
 ### 4.2 Integration Execution Steps
-1. Stage components in the workshop in sequence order
-2. Execute assembly operations: fit-up, alignment, joining (bolting, welding)
-3. Record torque values, alignment measurements, weld records
-4. Perform post-integration tests (leak test, electrical continuity, sensor calibration)
+1. **Build assembly fixture outside the reactor cell using optical tooling** to accurately
+   position all major components (reactor, pump, heat exchanger, connecting piping,
+   pipe disconnects) before cell installation.
+   - MSRE practice: a large assembly fixture constructed outside the cell positioned
+     equipment using optical tooling methods; piping was attached before the reactor was
+     lowered into the thermal shield. This pre-assembly approach minimizes in-cell work
+     and radiation exposure.
+2. Stage components in the workshop in sequence order; verify freeze flange locations
+3. Execute assembly operations: fit-up, alignment, joining (bolting, welding)
+4. **Normalize connecting pipe bends and welds at ~250°C (450°F) above normal salt
+   operating temperature** to pre-stress bends and minimize displacement of freeze flanges
+   and pipe disconnects after initial salt fill (MSRE-validated practice).
+5. Record torque values, alignment measurements, weld records
+6. Perform post-integration tests (leak test, electrical continuity, sensor calibration)
 
 ### 4.3 Integration Hold Points
-- [ ] **Dimensional/alignment record** complete
+- [ ] **Dimensional/alignment record** complete (optical tooling measurements logged)
+- [ ] **Freeze flanges** installed at each major component location per TH Expert-approved plan
+  - Freeze flanges allow remote removal and replacement of major components (heat exchanger,
+    pump) by freezing the salt in the flange region; TH Expert must confirm thermal design.
 - [ ] **Post-integration leak test** (where applicable) passed
 - [ ] **Sensor and instrumentation** connections verified by monitoring team
 - [ ] **As-integrated configuration** recorded in data-store
@@ -161,13 +183,21 @@ For each commissioning step:
 - [ ] Commissioning procedure approved by all relevant experts
 - [ ] Reactor Safety Expert has approved the commissioning hold-point plan
 - [ ] Monitoring system is active and data is being logged to data-store
+- [ ] **All salt-wetted components pre-heated to above salt freezing point** before any salt
+  addition; electric heater and thermocouple check completed (TH Expert sign-off required)
+  - MSRE practice: equipment preheated before salt was added; failure to pre-heat causes
+    salt freeze at first contact, potentially blocking flow paths.
 
 ### 5.2 Commissioning Execution Steps
-1. Initial cold functional tests (no nuclear material): verify instrument responses, flow paths
-2. Low-power / low-temperature heat-up sequence (per TH Expert's heat-up plan)
-3. System reach operating conditions incrementally; monitor for anomalies at each hold point
-4. At each commissioning hold point: collect data, compare to predictions, obtain expert sign-off
-5. Ramp to full design conditions; confirm all parameters within limits
+1. **Pre-heat system**: verify all electric heaters functional; heat entire salt circuit to
+   ≥50°C above salt freezing point; confirm with TH Expert before introducing salt.
+2. Initial cold functional tests (no nuclear material): verify instrument responses, flow paths
+3. Non-nuclear run-in test: circulate salt (no nuclear fuel) to verify pump and heat exchanger
+   performance; check for leaks, thermal expansion, and freeze flange seating.
+4. Low-power / low-temperature nuclear heat-up sequence (per TH Expert's heat-up plan)
+5. System reaches operating conditions incrementally; monitor for anomalies at each hold point
+6. At each commissioning hold point: collect data, compare to predictions, obtain expert sign-off
+7. Ramp to full design conditions; confirm all parameters within limits
 
 ### 5.3 Commissioning Go/No-Go
 At each hold point, if any parameter is outside acceptance band:

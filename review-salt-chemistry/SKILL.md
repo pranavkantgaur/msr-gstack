@@ -51,10 +51,18 @@ Evaluate the salt composition specification:
   (e.g., 72% LiF–16% BeF₂–12% ThF₄ is not the same as 72±1% LiF)
 - [ ] For fuel salts: is the UF₄ concentration range specified for normal operation and
   startup/shutdown conditions?
+  - **MSRE reference fuel salt**: LiF-BeF₂-ZrF₄-UF₄ (with ~1/3 of uranium as fissile U-235).
+    ZrF₄ was added to improve chemical stability; salt remained fluid and stable in radiation
+    and heat for 6000+ operating hours (ORNL-4449).
+  - **MSRE coolant salt**: LiF-BeF₂ (no uranium, no zirconium) — eliminates criticality
+    concerns in the secondary circuit.
 - [ ] Is the Li-7 enrichment level specified? Minimum typically ≥99.99% for reactor-grade use
   to minimize tritium generation from ⁶Li.
 - [ ] If Li-7 enrichment is below 99.95%: calculate the tritium generation rate and flag if it
   exceeds design effluent limits (tritium production scales approximately linearly with ⁶Li content).
+- [ ] **Salt freeze point**: Is the salt freezing point characterized and confirmed consistent
+  with the thermal-hydraulics design?
+  - MSRE fuel salt freeze point: ~449°C (840°F). Report to TH Expert for heat tracing design.
 
 ### 2.2 Impurity Limits
 - [ ] Are impurity limits specified for the following categories:
@@ -126,13 +134,45 @@ Evaluate the salt handling infrastructure:
 - [ ] Is the storage vessel under inert atmosphere?
 - [ ] Is the storage salt inventory tracked for material balance?
 
-### 4.3 Salt Sampling
+### 4.3 Salt Sampling and Online Fuel Enrichment
 - [ ] Is there a representative sampling method for salt chemistry monitoring?
-  - Online sensors preferred; grab sampling is acceptable if methodology is validated
+  - Online sensors preferred; grab sampling is acceptable if methodology is validated.
+  - **MSRE sampler-enricher**: a power-driven cable remotely lowered a small bucket into
+    the pump bowl liquid salt and raised it to a shielded container for analysis. This
+    method obtained >300 routine samples without interrupting operation. Adopt a similarly
+    validated remote sampling approach.
 - [ ] Is the sample handling procedure (from high-temperature salt to analytical instrument)
   described without steps that would change salt chemistry (e.g., air exposure, moisture contact)?
+- [ ] For circulating-fuel designs: is there an online **fuel enrichment** capability to add
+  fissile material during full-power operation?
+  - MSRE enriched fuel three times by dissolving enriched UF₄ buckets directly into the
+    pump bowl. This eliminates the need for excess built-in reactivity and simplifies
+    control system design. Log each enrichment addition to the data-store for neutronics
+    accountability and safeguards.
 
-### 4.4 Emergency Salt Drainage
+### 4.4 Gaseous Fission Product Removal
+Gaseous fission products (Xe-135, Kr-85) produced in the circulating fuel salt migrate to
+the gas space above the salt in the pump bowl. Xe-135 is the dominant neutron poison.
+- [ ] Is an off-gas system connected to the pump bowl gas space?
+- [ ] Is the off-gas flow rate and stripping efficiency characterized? (Report to Neutronics
+  Expert for reactivity balance calculation.)
+- [ ] Is the off-gas system sized for equilibrium fission gas production at full power?
+- [ ] Is the off-gas waste treatment system (holdup volume, charcoal delay bed, or other)
+  specified and designed for the radiological source term?
+- [ ] Is the impact of loss of off-gas removal (full Xe buildup) on reactor shutdown margin
+  analyzed? (Coordinate with Neutronics Expert.)
+
+### 4.5 On-Site Fuel Processing
+For liquid-fuel reactors, on-site processing removes fission products and recovers uranium:
+- [ ] Is an on-site fuel processing facility designed or planned?
+  - MSRE planned to remove impurities and recover uranium from fuel salt in an on-site
+    facility, demonstrating the operational need for this capability.
+- [ ] Does the processing facility design address: fission product removal method, uranium
+  recovery efficiency, waste stream classification, and operator exposure minimization?
+- [ ] Is the processing frequency (batch or continuous) consistent with neutron economy
+  and fission product accumulation rates (coordinate with Neutronics Expert)?
+
+### 4.6 Emergency Salt Drainage
 - [ ] Is there an emergency drain to a critically safe dump tank?
 - [ ] Is the dump tank designed to allow salt to solidify and be recovered?
 - [ ] Is the drain line designed to remain operable after a design basis event (seismic, flood)?
