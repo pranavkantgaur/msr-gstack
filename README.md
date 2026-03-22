@@ -48,6 +48,7 @@ with three layers — Boss, Decision-Making, and Execution — plus Infrastructu
 │  /review-materials  │
 │  /review-instrumen- │
 │    tation           │
+│  /analyse-economics │
 └─────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────┐
@@ -78,6 +79,7 @@ with three layers — Boss, Decision-Making, and Execution — plus Infrastructu
 | `/review-fuel-cycle` | Fuel Cycle Chemist | Th-U breeding, Pa-233, pyro-processing, safeguards |
 | `/review-materials` | Materials Engineer | Alloy corrosion, irradiation embrittlement, graphite |
 | `/review-instrumentation` | I&C Engineer | Sensor selection, safety I&C, tritium measurement, trip logic |
+| `/analyse-economics` | Economics & Financing Analyst | LCOE, capital cost, financing structure, construction risk, policy mechanisms, MSR economic advantages |
 
 ### Execution Layer
 
@@ -163,6 +165,7 @@ Use these skills for TMSR domain expert reviews:
 - /review-fuel-cycle: .claude/skills/msr-gstack/review-fuel-cycle/SKILL.md
 - /review-materials: .claude/skills/msr-gstack/review-materials/SKILL.md
 - /review-instrumentation: .claude/skills/msr-gstack/review-instrumentation/SKILL.md
+- /analyse-economics: .claude/skills/msr-gstack/analyse-economics/SKILL.md
 # Execution layer
 - /execute-robot-fleet: .claude/skills/msr-gstack/execute-robot-fleet/SKILL.md
 # Infrastructure / data-store

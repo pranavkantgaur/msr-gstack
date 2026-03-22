@@ -73,6 +73,10 @@ Review findings from any decision-making experts represented in the package:
       match the turbine/generator requirements stated by Power Generation?
 - [ ] **Reactor Safety** — Have all critical findings from safety review been
       acknowledged by the responsible technical expert?
+- [ ] **Economics and Financing** — Are capital cost, LCOE, and financing assumptions
+      updated to reflect the current design state (thermal power, construction schedule,
+      capacity factor, fuel salt cost)? Are investor or funder commitments consistent
+      with the current program cost and risk picture?
 
 ### 2.2 Conflict Resolution
 If two experts hold contradictory positions on the same parameter:
@@ -172,6 +176,7 @@ List open items with owner, priority, and expected resolution date.
 | Salt Chemistry | | |
 | Power Generation | | |
 | Reactor Safety | | |
+| Economics and Financing | | |
 | Robot Fleet Execution | | |
 | Workshop / Infrastructure | | |
 | Data-Store | | |

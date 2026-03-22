@@ -42,6 +42,7 @@ Then add to your project's `CLAUDE.md`:
 - /review-fuel-cycle: .claude/skills/msr-gstack/review-fuel-cycle/SKILL.md
 - /review-materials: .claude/skills/msr-gstack/review-materials/SKILL.md
 - /review-instrumentation: .claude/skills/msr-gstack/review-instrumentation/SKILL.md
+- /analyse-economics: .claude/skills/msr-gstack/analyse-economics/SKILL.md
 # Execution layer
 - /execute-robot-fleet: .claude/skills/msr-gstack/execute-robot-fleet/SKILL.md
 # Infrastructure / data-store
@@ -102,6 +103,7 @@ Skills are organized by the three layers of the TMSR company organizational mode
 | `/review-fuel-cycle` | Fuel Cycle Chemist | Th-U breeding, Pa-233 management, fission product removal, pyro-processing, safeguards |
 | `/review-materials` | Materials Engineer | Alloy corrosion, irradiation embrittlement, graphite lifetime, salt compatibility |
 | `/review-instrumentation` | I&C Engineer | Sensor selection, reactor monitoring, safety I&C, tritium measurement, trip logic |
+| `/analyse-economics` | Economics & Financing Analyst | LCOE, capital cost, financing structure, construction risk, policy mechanisms, MSR economic advantages |
 
 ### Execution Layer
 
@@ -144,6 +146,8 @@ msr-gstack/
 ├── execute-robot-fleet/         # /execute-robot-fleet skill (Robot Fleet Coordinator)
 │   └── SKILL.md
 ├── retro-rd/                    # /retro-rd skill (Data-Store / R&D Manager)
+│   └── SKILL.md
+├── analyse-economics/           # /analyse-economics skill (Economics & Financing Analyst)
 │   └── SKILL.md
 └── review-reactor-design/       # legacy combined neutronics+TH review
     └── SKILL.md
